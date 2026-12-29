@@ -1,0 +1,23 @@
+name: Python Test
+on:
+  pull_request:
+    paths-ignore:
+      - ".github/**"
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  python-test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          cache-python: true
+      - name: Run tests
+        run: |
+          uv run pytest
