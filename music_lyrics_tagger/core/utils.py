@@ -1,9 +1,8 @@
 import glob
 import os
-from typing import List
 
 
-def get_current_dir_files() -> List[str]:
+def get_current_dir_files() -> list[str]:
     current_dir = os.getcwd()
 
     extensions = ["flac", "m4a"]

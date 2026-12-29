@@ -1,6 +1,4 @@
-import os
 import re
-from typing import Dict
 
 import azapi
 import lyricsgenius
@@ -20,7 +18,7 @@ genius = lyricsgenius.Genius(app_config["GENIUS_TOKEN"])
 # methods
 ########################
 def get_lyrics(
-    metadata: Dict[str, str],
+    metadata: dict[str, str],
     provider: str = lyrics_provider,
     genius: lyricsgenius.Genius = genius,
     azlyrics: azapi.AZlyrics = azlyrics,
@@ -37,8 +35,7 @@ def get_lyrics(
 
     elif provider == "genius":
         song = genius.search_song(metadata["title"].split("(")[0], metadata["artist"])
-        lyrics = ""
-        try:
+        if song is not None:
             lyrics = (
                 song.lyrics.replace(f"{song.title} Lyrics", "")
                 .replace("You might also like", "")
@@ -48,8 +45,6 @@ def get_lyrics(
             )
 
             lyrics = re.sub(r"^[0-9]+ Contributor(s?)", "", lyrics)
-        except AttributeError:
-            pass
     ################################################################
 
     lyrics = "\r\n".join(lyrics.splitlines())

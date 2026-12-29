@@ -1,25 +1,19 @@
 import contextlib
-import glob
-from typing import Dict, List
 
 import mutagen
 
 
-def get_metadata(file: str) -> Dict[str, str]:
-    metadata = mutagen.File(file).tags
-
+def get_metadata(file: str) -> dict[str, str]:
     extension = file.split(".")[-1]
-
     if extension == "flac":
-        return {
-            "artist": metadata["albumartist"][0],
-            "title": metadata["title"][0],
-        }
+        artist, title = "albumartist", "title"
     elif extension == "m4a":
-        return {
-            "artist": metadata["aART"][0],
-            "title": metadata["©nam"][0],
-        }
+        artist, title = "aART", "©nam"
+    else:
+        raise ValueError(f"Unsupported audio format: {extension}")
+
+    metadata = mutagen.File(file).tags
+    return {"artist": metadata[artist][0], "title": metadata[title][0]}
 
 
 def write_lyrics(file: str, lyrics: str):

@@ -86,13 +86,21 @@ def test_tag_round_trip(app, file, artist_key, title_key, lyrics_key, obsolete):
     class Audio(dict):
         save = Mock()
 
+        @property
+        def tags(self):
+            return self
+
     tags = {artist_key: ["Artist"], title_key: ["Title"]}
     audio = Audio(tags)
-    audio.tags = audio
-    audio.update(dict.fromkeys(obsolete, ["Old lyrics"]))
+    audio.update({key: ["Old lyrics"] for key in obsolete})
     with patch.object(app.tag.mutagen, "File", return_value=audio):
         assert app.tag.get_metadata(file) == {"artist": "Artist", "title": "Title"}
         app.tag.write_lyrics(file, "New lyrics")
 
     assert audio == {**tags, lyrics_key: ["New lyrics"]}
     audio.save.assert_called_once_with()
+
+
+def test_unsupported_metadata_format(app):
+    with pytest.raises(ValueError, match="Unsupported audio format: mp3"):
+        app.tag.get_metadata("test.mp3")
