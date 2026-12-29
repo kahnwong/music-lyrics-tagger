@@ -1,0 +1,29 @@
+music_lyrics_tagger/cli.py
+  s_7d07beefe6d196::t_002de191e75f55 13,21
+music_lyrics_tagger/core/tag.py
+  s_7d07beefe6d196::t_8c48b4e411351e 9,11-16
+  s_7d07beefe6d196::t_063c0fb5c93232 6
+tests/test_music_lyrics_tagger.py
+  s_7d07beefe6d196::t_30629b80ad3881 89-92,95,102-106
+music_lyrics_tagger/core/lyrics.py
+  s_7d07beefe6d196::t_a845a8bc506f45 38
+  s_7d07beefe6d196::t_5958001c78a738 21
+music_lyrics_tagger/core/__init__.py
+  s_7d07beefe6d196::t_0edf1917e4eca3 1,5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e0213309f0db5a4660598b270182e5c3fbab6793",
+  "prompts": {},
+  "sessions": {
+    "s_7d07beefe6d196": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2c00a-3131-733d-b452-d81d6a1bfdc9",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Karn Wong <karn@karnwong.me>"
+    }
+  }
+}
