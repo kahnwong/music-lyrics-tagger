@@ -1,0 +1,20 @@
+tests/test_music_lyrics_tagger.py
+  s_7d07beefe6d196::t_9447ff9b3b79f7 1-4,8-88
+  s_7d07beefe6d196::t_9bf8797b007b56 89-91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b0b43b3e786f561e45e78c8a7980e6784784d5cc",
+  "prompts": {},
+  "sessions": {
+    "s_7d07beefe6d196": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2c00a-3131-733d-b452-d81d6a1bfdc9",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Karn Wong <karn@karnwong.me>"
+    }
+  }
+}
